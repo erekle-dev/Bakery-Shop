@@ -1,0 +1,591 @@
+/* ძირითადი პარამეტრები */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s;
+}
+
+/* ვიდეოში არსებული ზუსტი ფერების პალიტრა */
+:root {
+    --main-bg-cream: #f4f0ea;       /* ჰერო სექციის ღია კრემისფერი ფონი */
+    --accent-orange: #df8a49;      /* მთავარი ნარინჯისფერი აქცენტი და ღილაკები */
+    --hover-orange: #c77334;       /* ჰოვერის მუქი ნარინჯისფერი */
+    --bread-section-bg: #e5b282;   /* Our Bread სექციის თბილი ნარინჯისფერი/ყავისფერი ფონი */
+    --header-white: #ffffff;        /* ჰედერის ნაცრისფერი ფონი */
+    --dark-section-bg: #111111;    /* მენიუს ბარათების შავი/მუქი ფონი ფუტერსა და დროპდაუნში */
+}
+
+/* ჰედერის სტილები */
+.main-header {
+    background-color: var(--header-gray);
+    padding: 15px 50px;
+    border-bottom: 1px solid #d8d8d8;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.icon-img {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.icon-img2 {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.nav-item:hover {
+    color: var(--accent-orange);
+}
+
+/* დროპდაუნ მენიუ */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--dark-section-bg);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    top: 100%;
+    left: 0;
+}
+
+.dropdown-content a {
+    color: #ffffff;
+    padding: 12px 16px;
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--accent-orange);
+    color: #ffffff;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* ლოგოს არეალი */
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.logo-img {
+    width: 150px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 3px;
+}
+
+.logo-text {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+/* ჰედერის ხატულები */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cart-icon-wrapper {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: var(--accent-orange);
+    color: white;
+    font-size: 10px;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-weight: bold;
+}
+
+/* Hero სექცია (დუალური განლაგება) */
+.hero-section {
+    background-color: var(--main-bg-cream);
+    padding: 80px 50px;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 52px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.hero-description {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.attribution-text {
+    display: block;
+    font-size: 13px;
+    color: #888888;
+    margin-bottom: 35px;
+}
+
+.attribution-text a {
+    text-decoration: underline;
+}
+
+.btn-hero-action {
+    display: inline-block;
+    background-color: var(--accent-orange);
+    color: white;
+    padding: 16px 45px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.btn-hero-action:hover {
+    background-color: var(--hover-orange);
+}
+
+.hero-image-wrapper {
+    flex: 1;
+    text-align: right;
+}
+
+.hero-main-img {
+    max-width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Sweets სექცია */
+.sweets-section {
+    background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1517433456452-f9633a875f6f?q=80&w=1200&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 90px 50px;
+    color: white;
+}
+
+.sweets-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sweets-section-title {
+    font-size: 45px;
+    margin-bottom: 50px;
+    font-weight: 700;
+}
+
+.menu-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.menu-category-card {
+    background-color: #ffffff;
+    color: #111111;
+    flex: 1;
+    padding: 45px 35px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.category-title {
+    font-size: 24px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 12px;
+}
+
+.menu-items-list {
+    list-style: none;
+}
+
+.menu-items-list li {
+    font-size: 15px;
+    margin-bottom: 14px;
+    color: #333333;
+    font-weight: 500;
+}
+
+.section-attribution {
+    font-size: 13px;
+    color: #dddddd;
+}
+
+.section-attribution a {
+    text-decoration: underline;
+}
+
+.section-attribution.color-dark {
+    color: #444444;
+}
+
+/* Our Bread სექცია */
+.products-section {
+    background-color: var(--bread-section-bg);
+    padding: 90px 50px;
+}
+
+.products-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.products-main-title {
+    font-size: 45px;
+    margin-bottom: 55px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.product-item-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.product-card-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.product-card-info {
+    padding: 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-item-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #111111;
+}
+
+.product-item-price {
+    font-size: 20px;
+    color: var(--accent-orange);
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.product-item-desc {
+    font-size: 14px;
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.btn-add-cart {
+    background-color: #111111;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.btn-add-cart:hover {
+    background-color: var(--accent-orange);
+}
+
+/* Subscribe სექცია */
+.subscribe-section {
+    background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.subscribe-backdrop-overlay {
+    background-color: rgba(0, 0, 0, 0.65);
+    padding: 90px 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.subscribe-inner-container {
+    max-width: 650px;
+    text-align: center;
+    color: white;
+}
+
+.subscribe-title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.subscribe-subtitle {
+    font-size: 15px;
+    margin-bottom: 35px;
+    color: #dddddd;
+    line-height: 1.6;
+}
+
+.subscribe-action-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.subscribe-input-field {
+    flex: 1;
+    padding: 16px 25px;
+    border-radius: 35px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.btn-subscribe-submit {
+    background-color: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    border-radius: 35px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.btn-subscribe-submit:hover {
+    background-color: var(--hover-orange);
+}
+
+.subscribe-disclaimer {
+    font-size: 13px;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+.text-white {
+    color: #ffffff;
+}
+
+/* ფუტერი (Footer) */
+.main-footer {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 70px 50px;
+}
+
+.footer-root-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-top-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.footer-logo-box {
+    text-align: center;
+}
+
+.footer-logo-img {
+    width: 150px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.footer-brand-name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.footer-columns-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-column-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.footer-links-list {
+    list-style: none;
+}
+
+.footer-links-list li {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #b5b5b5;
+}
+
+.footer-links-list li a:hover {
+    color: var(--accent-orange);
+}
+
+.footer-social-wrapper {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.social-link {
+    color: #ffffff;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.social-link:hover {
+    color: var(--accent-orange);
+}
+
+.footer-credits {
+    font-size: 13px;
+    color: #777777;
+}
+
+.footer-credits a {
+    text-decoration: underline;
+}
+
+.footer-contact-info {
+    font-size: 14px;
+    color: #b5b5b5;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.5;
+}
+
+.footer-contact-info i {
+    color: var(--accent-orange);
+}
+
+/* ფუტერის ფორმა */
+.footer-contact-form .footer-form-input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 30px;
+    border: 1px solid #333333;
+    margin-bottom: 15px;
+    background-color: #ffffff;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.btn-footer-send {
+    width: 100%;
+    background-color: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-footer-send:hover {
+    background-color: var(--hover-orange);
+}
